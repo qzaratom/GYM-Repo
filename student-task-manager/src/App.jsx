@@ -1,7 +1,55 @@
 import { useState } from "react";
 
+function App(){
+  const [tasks, setTasks] = useState([
+    "Learn React",
+    "Learn JavaScript",
+    "Learn Css"
+  ])
+ 
+  function addTask(){
+    setTasks([
+      ...tasks,
+      "New Task"
+    ])
+  }
 
+  return(
+    <div>
+      <h1>Student Task Manager</h1>
+      {
+        tasks.map((task, index)=>(
+          <h2 key={index}>{task}</h2>
+        ))
+      }
+      <button onClick={addTask}>Add Task</button>
+    </div>
+  );
+}
 
+/*
+function App(){
+  const [count, setCount] = useState(0)
+  function increaseCount(){
+    setCount(count + 1);
+  }
+  function decreaseCount(){
+    setCount(count - 1);
+  }
+
+  return(
+    <div>
+      <h1>Counter:{count}</h1>
+      <button onClick={increaseCount}>Increase</button><br></br>
+      <button onClick={decreaseCount}>Decrease</button>
+    </div>
+  );
+
+}
+*/
+
+// example 1 (props)
+/*
 function Task(props){
   return (
     <div>
@@ -12,7 +60,7 @@ function Task(props){
 
 };
 
-/*
+
 function App(){
   const studentname = "Martin";
   const course = "ICT";
@@ -37,6 +85,8 @@ function App(){
 }
 */
 
+//example 2 (counter) useStates
+/*
 function App(){
   const [count, setCount] = useState(0);
 
@@ -51,6 +101,7 @@ function App(){
     </div>
   );
 }
+*/
 
 
 export default App;
